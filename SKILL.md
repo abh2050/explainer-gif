@@ -10,7 +10,16 @@ The user describes an idea. You return a GIF of 8 to 14 seconds that a stranger 
 ## Workflow
 
 1. Write the storyboard for yourself in three lines, one per beat. Each line names the headline and what physically moves.
-2. Read the closer of the two examples. `examples/batching.js` runs a process twice and measures the gap. `examples/memory.js` moves a cursor that changes a setting while an object responds. Do not copy their layouts for unrelated ideas.
+2. Read the one example whose motion is closest to the idea, and skip the others. Do not copy its layout for an unrelated idea.
+
+   | File | Pattern | Use it when |
+   |---|---|---|
+   | `examples/batching.js` | A race between two methods on one scale | One method finishes sooner |
+   | `examples/memory.js` | A cursor changes a setting and an object responds | A choice has a visible effect |
+   | `examples/speculative.js` | Items move through stations and get checked | Several parts hand work to each other |
+   | `examples/kv_cache.js` | A wave changes the state of a grid | Waste or repetition disappears |
+   | `examples/latency.js` | An app window with a stopwatch under it | The user's experience needs a time breakdown |
+
 3. Write `story.js` in the working folder.
 4. Run `python <skill>/scripts/render.py story.js --out out --check`. It takes a few seconds and produces a contact sheet of 12 frames plus warnings.
 5. Open the contact sheet and look at it. Fix what is wrong and run the check again. Use `--check --at 3.0,3.1,3.2` to inspect a fast moment.
@@ -25,7 +34,7 @@ If the request already names the idea, start building. Ask a question only when 
 2. **Three beats.** Show the problem or the input, then the change, then the result. The headline changes with each beat and states what the viewer is seeing at that moment.
 3. **One persistent picture.** Objects travel, fill, shrink and open. They do not get replaced by a new slide. The eye keeps its place, and the motion itself carries the explanation.
 4. **A physical metaphor.** Give the idea a body: bricks in a bin, tokens in slots, packets on a belt. Boxes joined by arrows explain very little when they move.
-5. **Real numbers.** Compute every number on screen in the story file from stated inputs, as both examples do. A reader will check the arithmetic. Invented data keeps the "Illustrative example" note in the top right corner. Replace that note only when the data is real or when a more precise caveat applies.
+5. **Real numbers.** Compute every number on screen in the story file from stated inputs, as the examples do. A reader will check the arithmetic. Invented data keeps the "Illustrative example" note in the top right corner. Replace that note only when the data is real or when a more precise caveat applies.
 6. **A complete first frame.** Feeds often show frame 0 as a still, so it needs the headline and a picture that already makes sense.
 7. **A hold at the end.** Leave the result still for at least two seconds before the loop. The renderer melts the last 0.4 seconds into frame 0.
 

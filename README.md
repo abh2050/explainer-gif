@@ -10,7 +10,15 @@ This Claude skill turns a plain English description into a looping GIF and an MP
 |---|---|
 | ![Static batching takes 27 steps and continuous batching takes 19 steps for the same 12 requests](docs/batching.gif) | ![Weights of a 70B model shrink from 140 GB at FP16 to 35 GB at INT4 on an 80 GB GPU](docs/memory.gif) |
 
-A small simulation in [`examples/batching.js`](examples/batching.js) computes the step counts. The memory figures in [`examples/memory.js`](examples/memory.js) count model weights only.
+| Speculative decoding | KV cache |
+|---|---|
+| ![A small model drafts tokens and a large model checks them, producing 12 tokens in 3 large passes](docs/speculative.gif) | ![A KV cache reduces the tokens processed over 8 steps from 60 to 11](docs/kv_cache.gif) |
+
+| Time to first token |
+|---|
+| <img src="docs/latency.gif" width="420" alt="A chat reply waits 800 ms for its first token and then streams one token every 50 ms"> |
+
+The inputs are illustrative, and each story file computes its results from them. The memory figures count model weights only. The speculative decoding sample assumes which drafted tokens the large model accepts, so its ratio is not a benchmark.
 
 ## Install
 
