@@ -40,7 +40,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("story"); ap.add_argument("--out", default="out"); ap.add_argument("--name")
     ap.add_argument("--check", action="store_true"); ap.add_argument("--at"); ap.add_argument("--theme", default="")
-    ap.add_argument("--max-mb", type=float, default=5); ap.add_argument("--max-frames", type=int, default=250)
+    ap.add_argument("--max-mb", type=float, default=5); ap.add_argument("--max-frames", type=int, default=400)
     a = ap.parse_args()
     from playwright.sync_api import sync_playwright
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True); name = a.name or Path(a.story).stem; ff = ffmpeg()
@@ -53,7 +53,7 @@ def main():
             pg.set_content(page_html(Path(a.story).read_text(), a.theme))
             if errs: sys.exit("Story failed to load: " + errs[0])
             pg.evaluate("Promise.all(['500 20px KitSans','700 20px KitSans','500 20px KitMono'].map(f=>document.fonts.load(f)))")
-            dur = pg.evaluate("STORY.duration")
+            pace = pg.evaluate("STORY.pace || 1"); dur = pg.evaluate("STORY.duration")   # pace 1.5 plays the story 1.5 times slower
             def shot(t, f):
                 pg.evaluate("t=>renderAt(t)", t); pg.screenshot(path=str(f))
             # contact sheet: 12 evenly spaced moments, or the times asked for
@@ -68,9 +68,10 @@ def main():
             print("\n".join("WARNING " + w for w in warn) or "no warnings")
             if a.check: return
             # GIF delays are whole hundredths of a second, so only these rates play at true speed
-            delay = next((d for d in (4, 5, 6, 8, 10, 12, 15, 20) if round(dur * 100 / d) <= a.max_frames), 20)
-            n = round(dur * 100 / delay)
-            for i in range(n): shot(i * delay / 100, tmp / f"f{i:04d}.png")
+            total = dur * pace
+            delay = next((d for d in (5, 6, 8, 10, 12, 15, 20) if round(total * 100 / d) <= a.max_frames), 20)
+            n = round(total * 100 / delay)
+            for i in range(n): shot(i * delay / 100 / pace, tmp / f"f{i:04d}.png")
             br.close()
         rate = f"100/{delay}"; src = ("-framerate", rate, "-i", tmp / "f%04d.png"); gif = out / f"{name}.gif"
         for w in (1080, 960, 864, 720, 600):
@@ -78,7 +79,7 @@ def main():
             mb = gif.stat().st_size / 1e6
             if mb <= a.max_mb: break
         run(*src, "-c:v", "libx264", "-crf", 16, "-pix_fmt", "yuv420p", "-movflags", "+faststart", out / f"{name}.mp4")
-        print(f"gif: {gif}  {w}px wide, {n} frames, {100/delay:.1f} fps, {dur}s, {mb:.2f} MB" + ("" if mb <= a.max_mb else "  OVER THE SIZE LIMIT"))
+        print(f"gif: {gif}  {w}px wide, {n} frames, {100/delay:.1f} fps, {total:.1f}s, {mb:.2f} MB" + ("" if mb <= a.max_mb else "  OVER THE SIZE LIMIT"))
         print(f"mp4: {out / (name + '.mp4')}")
     finally:
         shutil.rmtree(tmp, ignore_errors=True)

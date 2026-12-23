@@ -50,7 +50,7 @@ python scripts/render.py examples/batching.js --out out --theme paper
 1. A story file defines the headlines and a function `scene(t)` that returns the picture at time `t`.
 2. The renderer opens the story in a headless browser and captures one image for each frame.
 3. It warns about small text, long headlines and labels that run off the canvas.
-4. It encodes the GIF within 250 frames and 5 MB, and it lowers the frame rate or the width when a story needs more room.
+4. It encodes the GIF within 400 frames and 5 MB, and it lowers the frame rate or the width when a story needs more room.
 
 ## Make it yours
 

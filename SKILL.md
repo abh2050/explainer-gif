@@ -5,7 +5,7 @@ description: Turns a plain English description into a polished looping GIF and M
 
 # Explainer GIF
 
-The user describes an idea. You return a GIF of 8 to 14 seconds that a stranger can understand on a phone with the sound off. You write one small story file, and the bundled renderer does everything else.
+The user describes an idea. You return a GIF of about 15 to 18 seconds that a stranger can understand on a phone with the sound off. You write one small story file, and the bundled renderer does everything else.
 
 ## Workflow
 
@@ -36,7 +36,8 @@ If the request already names the idea, start building. Ask a question only when 
 4. **A physical metaphor.** Give the idea a body: bricks in a bin, tokens in slots, packets on a belt. Boxes joined by arrows explain very little when they move.
 5. **Real numbers.** Compute every number on screen in the story file from stated inputs, as the examples do. A reader will check the arithmetic. Invented data keeps the "Illustrative example" note in the top right corner. Replace that note only when the data is real or when a more precise caveat applies.
 6. **A complete first frame.** Feeds often show frame 0 as a still, so it needs the headline and a picture that already makes sense.
-7. **A hold at the end.** Leave the result still for at least two seconds before the loop. The renderer melts the last 0.4 seconds into frame 0.
+7. **Time to read.** A viewer needs about three seconds for each headline before the picture moves on. If the timing feels rushed, raise `pace` in place of editing every time value.
+8. **A hold at the end.** Leave the result still for at least three seconds before the loop. The renderer melts the last 0.4 seconds into frame 0.
 
 ## Story file
 
@@ -50,7 +51,7 @@ const STORY = {
     { at: 0,   headline: '70B at FP16 *spills* off one GPU' },
     { at: 3.1, headline: 'INT8 fits, but only *just*' },
   ],
-  // optional: note, theme ('graphite' or 'paper'), loopFade
+  // optional: note, theme ('graphite' or 'paper'), loopFade, pace (1.5 plays everything 1.5 times slower)
 };
 function scene(t) { return rect(...) + text(...); }   // returns SVG for time t
 ```
@@ -94,7 +95,7 @@ Look for these faults, because they are the common ones:
 
 ## Output limits
 
-The renderer keeps the GIF at 250 frames or fewer and 5 MB or less by choosing the frame rate and then the width. LinkedIn publishes those limits for image ads, and its limits for ordinary posts are looser. Upload the GIF through the photo button, because the video button does not accept it as a GIF. The MP4 is the fallback when a GIF looks soft or exceeds the limit.
+The renderer keeps the GIF at 400 frames or fewer and 5 MB or less by choosing the frame rate and then the width. LinkedIn caps GIFs in image ads at 250 frames, and some scheduling tools apply the same cap to posts. Use `--max-frames 250` for those. Upload the GIF through the photo button, because the video button does not accept it as a GIF. The MP4 is the fallback when a GIF looks soft or exceeds the limit.
 
 ## Brand
 
